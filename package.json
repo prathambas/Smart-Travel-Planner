@@ -1,0 +1,15 @@
+{
+  "name": "wayfare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first smart travel planner with an optional free Gemini upgrade.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/serve.cjs",
+    "start": "node scripts/serve.cjs",
+    "test": "node tests/planner.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

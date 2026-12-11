@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wayfare - Smart Travel Planner</title>
+  <meta name="description" content="Wayfare builds a day-by-day travel itinerary with costs, tips and a packing list. Works offline with no API key; optional free Gemini upgrade for any destination.">
+  <meta name="theme-color" content="#EEF3F1">
+  <meta property="og:title" content="Wayfare - Smart Travel Planner">
+  <meta property="og:description" content="A day-by-day itinerary, budget estimate and packing list. Works offline, no sign-up, optional free AI.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Wayfare home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="30" height="30"><rect width="48" height="48" rx="12" fill="#F0A800"/><path d="M9 28.5 38 13.5 25.5 37l-3.2-10.1L9 28.5Z" fill="#102E36"/><path d="M22.3 26.9 38 13.5 25.5 37l-3.2-10.1Z" fill="#102E36" opacity=".55"/></svg>
+      </span>
+      <span class="brand-text">Wayfare</span>
+    </a>
+    <div class="top-actions">
+      <button class="pill" id="ai-pill" type="button" title="Open AI settings">
+        <span class="dot" id="ai-dot" aria-hidden="true"></span>
+        <span id="ai-label">Offline guide</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.2a7.6 7.6 0 0 0 0-2.4l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2-1.2L14.8 3h-4l-.3 2.7a7.7 7.7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2 1.2l.3 2.7h4l.3-2.7a7.7 7.7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">Smart travel planner</p>
+      <h1>Where to next?</h1>
+      <p class="lede">Tell Wayfare where you are going and what you love. Get a day-by-day itinerary, a realistic budget and a packing list - even with no internet and no API key.</p>
+      <ul class="badges" aria-label="Highlights">
+        <li><span class="badge-dot"></span>Works offline</li>
+        <li><span class="badge-dot"></span>No sign-up</li>
+        <li><span class="badge-dot"></span>Free AI optional</li>
+      </ul>
+    </section>
+
+    <section class="pass" aria-label="Trip details">
+      <div class="pass-main">
+        <div class="field full">
+          <label for="dest">Destination</label>
+          <input id="dest" list="dest-list" placeholder="Goa, Jaipur, Kyoto..." autocomplete="off" spellcheck="false">
+          <datalist id="dest-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="origin">Travelling from <span>optional</span></label>
+          <input id="origin" placeholder="Mumbai" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="days">Days</label>
+          <input id="days" type="number" min="1" max="14" step="1" value="4" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="travellers">Travellers</label>
+          <input id="travellers" type="number" min="1" max="12" step="1" value="2" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="budget-tier">Budget level</label>
+          <select id="budget-tier">
+            <option value="Shoestring">Shoestring</option>
+            <option value="Moderate" selected>Moderate</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget-amount">Total budget (INR) <span>optional</span></label>
+          <input id="budget-amount" type="number" min="0" step="500" placeholder="e.g. 40000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="pace">Pace</label>
+          <select id="pace">
+            <option value="Relaxed">Relaxed</option>
+            <option value="Balanced" selected>Balanced</option>
+            <option value="Packed">Packed</option>
+          </select>
+        </div>
+        <div class="field full">
+          <span class="label">Interests</span>
+          <div class="chips" id="chips" role="group" aria-label="Interests"></div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="stub-top">
+          <span class="stub-label">Trip code</span>
+          <strong class="code" id="code">???</strong>
+          <span class="stub-meta" id="code-meta">4 days &middot; 2 travellers</span>
+        </div>
+        <div class="stub-bottom">
+          <span class="stub-label">Boarding pass</span>
+          <button class="primary" id="plan-btn" type="button">
+            <span class="btn-label">Plan my trip</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick" aria-label="Featured destinations">
+      <span class="quick-label">Try</span>
+      <button type="button" class="quick-chip" data-dest="Goa">Goa</button>
+      <button type="button" class="quick-chip" data-dest="Jaipur">Jaipur</button>
+      <button type="button" class="quick-chip" data-dest="Manali">Manali</button>
+      <button type="button" class="quick-chip" data-dest="Bali">Bali</button>
+      <button type="button" class="quick-chip" data-dest="Kyoto">Kyoto</button>
+      <button type="button" class="quick-chip" data-dest="Paris">Paris</button>
+      <button type="button" class="link-btn" id="surprise-btn">Surprise me</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="out"></div>
+
+    <section id="saved-section" class="saved" hidden aria-labelledby="saved-title">
+      <div class="section-head">
+        <h2 id="saved-title">Saved trips</h2>
+        <span class="section-note" id="saved-count"></span>
+      </div>
+      <div class="saved-grid" id="saved-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Built with vanilla JavaScript. No accounts, no tracking. Offline guide costs are approximate - verify opening times before you go.</p>
+    <p class="foot-links"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free Gemini key</a><span aria-hidden="true">&middot;</span><button type="button" class="link-btn" id="foot-settings">Settings</button></p>
+  </footer>
+
+  <dialog id="settings" class="settings" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <section class="setting-group">
+        <div class="setting-title">
+          <h3>AI upgrade</h3>
+          <span class="tag">optional</span>
+        </div>
+        <p class="hint" id="ai-hint">The offline guide works for 14 curated destinations. Add a free Gemini key for real, place-specific plans in any city.</p>
+        <label class="switch-row" for="ai-enabled">
+          <span>Use Gemini when available</span>
+          <input type="checkbox" id="ai-enabled" checked>
+        </label>
+        <div class="field">
+          <label for="api-key">Gemini API key</label>
+          <div class="key-row">
+            <input id="api-key" type="password" placeholder="Paste your free key" autocomplete="off" spellcheck="false">
+            <button class="ghost small" type="button" id="key-vis">Show</button>
+          </div>
+          <p class="hint tiny">Stored only in this browser (localStorage) and sent directly to Google. Never commit it to GitHub.</p>
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input id="model" list="model-list" placeholder="gemini-3.8-flash" autocomplete="off" spellcheck="false">
+          <datalist id="model-list"></datalist>
+        </div>
+        <div class="row">
+          <button class="ghost" type="button" id="test-ai">Test connection</button>
+          <a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key &nearr;</a>
+        </div>
+        <p class="hint" id="test-result" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="setting-group">
+        <div class="setting-title">
+          <h3>Saved trips</h3>
+          <span class="tag" id="saved-tag">0 saved</span>
+        </div>
+        <div class="row">
+          <button class="ghost" type="button" id="export-trips">Export JSON</button>
+          <button class="ghost" type="button" id="import-trips">Import JSON</button>
+          <button class="ghost danger" type="button" id="clear-trips">Clear all</button>
+        </div>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </section>
+
+      <section class="setting-group about">
+        <h3>About Wayfare</h3>
+        <p class="hint">The offline engine scores hand-curated activities against your interests, budget and pace, then groups each day around one area. It covers Goa, Jaipur, Udaipur, Manali, Rishikesh, Munnar, Mumbai, Bali, Bangkok, Dubai, Singapore, Kyoto, Paris and Rome. Any other destination gets a smart starter template, or a real AI plan if you add a key.</p>
+        <p class="hint tiny">Costs are rough per-person estimates in INR and exclude travel to the destination. AI output can be inaccurate - double-check opening hours, prices and safety advice.</p>
+      </section>
+    </div>
+    <div class="dialog-foot">
+      <button class="ghost" type="button" data-close>Close</button>
+      <button class="primary" type="button" id="save-settings">Save settings</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Wayfare needs JavaScript to build itineraries. Please enable it and reload.</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/prompt.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
